@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://qtourpexfmaufrnzywin.supabase.co; form-action https://qtourpexfmaufrnzywin.supabase.co; base-uri 'none'"
+    >
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Autorizar conexão · Gabinete.IA</title>
+    <link rel="stylesheet" href="authorize.css">
+    <script src="authorize.js" defer></script>
+  </head>
+  <body>
+    <main class="card" aria-labelledby="title">
+      <div class="brand" aria-hidden="true">G</div>
+      <p class="eyebrow">GABINETE.IA</p>
+      <h1 id="title">Autorizar conexão</h1>
+      <p id="loading" class="muted" role="status">Validando o pedido…</p>
+
+      <section id="consent" hidden>
+        <p class="summary">
+          <strong id="client-name"></strong> solicita acesso de leitura ao
+          acervo de jurisprudência do Des. Moreira da Silva.
+        </p>
+        <dl>
+          <div><dt>Recurso</dt><dd>Acervo Gabinete.IA</dd></div>
+          <div><dt>Permissão</dt><dd>Consultar jurisprudência</dd></div>
+        </dl>
+
+        <form
+          id="authorization-form"
+          method="post"
+          action="https://qtourpexfmaufrnzywin.supabase.co/functions/v1/oauth/authorize"
+        >
+          <input id="request-token" type="hidden" name="request_token">
+          <label for="password">Senha de autorização</label>
+          <input
+            id="password"
+            type="password"
+            name="senha"
+            autocomplete="current-password"
+            maxlength="256"
+            required
+          >
+          <p id="error" class="error" role="alert" aria-live="polite"></p>
+          <div class="actions">
+            <button class="primary" name="decision" value="allow" type="submit">
+              Autorizar
+            </button>
+            <button
+              class="secondary"
+              name="decision"
+              value="deny"
+              type="submit"
+              formnovalidate
+            >
+              Negar
+            </button>
+          </div>
+        </form>
+        <p class="notice">
+          Autorize somente se você iniciou esta conexão no Claude.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
